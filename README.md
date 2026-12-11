@@ -78,16 +78,28 @@ More in [`examples/`](examples/) (Python and JavaScript).
       "published_at": "2026-11-19",
       "deadline": "2026-12-05",
       "is_expired": false,
-      "total_vacancies": 12
+      "total_vacancies": 12,
+      "source_url": "https://skillzdunya.com/job/uet-lahore-jobs-2026",
+      "apply_url": "https://skillzdunya.com/job/uet-lahore-jobs-2026",
+      "official_source_url": "https://www.njp.gov.pk/jobs/10781"
     }
   ]
 }
 ```
 
+## Link fields
+
+| Field | What it is |
+|---|---|
+| `url` / `source_url` | The job's page on SkillzDunya. Use this as the source link when you show the job. |
+| `apply_url` | The official online apply link when there is one, otherwise the SkillzDunya job page (which has the apply steps). |
+| `official_source_url` | The official advertisement (department site, NJP, PPSC PDF…) when we have it, else `null`. For verification. |
+
 ## Attribution
 
-Free to use. Each record has a `url` field with the job's page on SkillzDunya: please link to
-that page when you show the job. For anything heavier than the rate limit allows, write to
+Free to use, on one condition: when you show a job, credit SkillzDunya with a clickable link to
+its `source_url`, for example `Source: <a href="{source_url}">SkillzDunya</a>`.
+Plain-text credit is not enough. Rate limit is 60 requests per minute per IP; for more, write to
 info@skillzdunya.com.
 
 This repository holds documentation and examples only; the API is served by skillzdunya.com.
