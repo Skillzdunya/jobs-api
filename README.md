@@ -3,7 +3,8 @@
 Free, read-only JSON API for **government and private jobs in Pakistan**, from
 [SkillzDunya](https://skillzdunya.com).
 
-- No API key, no sign-up
+- No key needed for the first page (up to 20 jobs), filters and single jobs
+- Page 2+ (bulk use) needs a free key: request it at https://skillzdunya.com/api-access
 - HTTPS, CORS-friendly JSON
 - Rate limit: 60 requests per minute per IP
 - Data updated daily; every government ad is checked against its official source
@@ -11,6 +12,18 @@ Free, read-only JSON API for **government and private jobs in Pakistan**, from
 **Base URL:** `https://skillzdunya.com/api/v1`
 **OpenAPI 3.1:** https://skillzdunya.com/api/v1/openapi.json
 **Self-describing index:** https://skillzdunya.com/api/v1
+
+## Access
+
+| Use | Key? |
+|---|---|
+| First page of `/api/v1/jobs` (up to 20 jobs), any filters | No |
+| `/api/v1/jobs/{slug}`, `/api/v1/facets` | No |
+| `page=2` and beyond, or `per_page` over 20 | Yes, free. Request at https://skillzdunya.com/api-access |
+
+Send the key as a header: `X-Api-Key: sdk_...` (or `?api_key=` in the URL).
+Until 10 January 2027 deep paging still works without a key, with an `X-SkillzDunya-Notice` header.
+
 
 ## Endpoints
 
